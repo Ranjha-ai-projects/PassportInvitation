@@ -7,16 +7,31 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      const targetWidth = 850;
-      const targetHeight = 700;
       const windowWidth = window.innerWidth;
       const windowHeight = window.innerHeight;
       
-      const widthScale = windowWidth / targetWidth;
-      const heightScale = windowHeight / targetHeight;
+      // Passport dimensions
+      const targetWidth = 400; // Single page width
+      const targetHeight = 550;
       
-      // Use the smaller scale to ensure it fits in both dimensions
-      const finalScale = Math.min(widthScale, heightScale, 1);
+      // On mobile, we want it to feel bigger. 
+      // If portrait, we scale based on width with a bit of margin.
+      // If landscape or desktop, we keep it contained.
+      let finalScale = 1;
+      
+      if (windowWidth < 640) { // Mobile
+        // Aim for 90% of screen width
+        finalScale = (windowWidth * 0.9) / targetWidth;
+        // But don't let it get so tall it cuts off
+        const maxHeightScale = (windowHeight * 0.8) / targetHeight;
+        finalScale = Math.min(finalScale, maxHeightScale);
+      } else {
+        // Desktop/Tablet scaling
+        const widthScale = (windowWidth * 0.8) / (targetWidth * 2); // Account for open book
+        const heightScale = (windowHeight * 0.8) / targetHeight;
+        finalScale = Math.min(widthScale, heightScale, 1.2);
+      }
+      
       setScale(finalScale);
     };
 
@@ -34,8 +49,8 @@ const App: React.FC = () => {
       </div>
 
       <main className="w-full flex flex-col items-center justify-center z-10">
-        <header className="text-center mb-6">
-          <h1 className="text-amber-500/40 font-['Cinzel'] text-xs tracking-[0.3em] mb-2 uppercase">
+        <header className="text-center mb-4 sm:mb-8">
+          <h1 className="text-amber-500/40 font-['Cinzel'] text-[10px] sm:text-xs tracking-[0.3em] mb-2 uppercase">
             A Journey of Love Awaits
           </h1>
           <div className="h-[1px] w-12 bg-amber-500/20 mx-auto" />
@@ -45,7 +60,7 @@ const App: React.FC = () => {
           <div 
             style={{ 
               transform: `scale(${scale})`, 
-              transition: 'transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)',
+              transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
               transformOrigin: 'center center'
             }}
           >

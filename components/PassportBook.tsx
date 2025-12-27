@@ -26,8 +26,6 @@ const PassportBook: React.FC = () => {
 
   const bookXOffset = currentPage > 0 ? 200 : 0;
 
-  // This helper wraps page content with a click handler that ignores interactive elements
-  // Added optional '?' to children to resolve TypeScript errors where children are not correctly detected in JSX
   const ClickablePage = ({ children, side }: { children?: React.ReactNode, side: 'left' | 'right' }) => (
     <div 
       className="w-full h-full relative" 
@@ -40,7 +38,6 @@ const PassportBook: React.FC = () => {
       }}
     >
       {children}
-      {/* Visual Hint for flipping on the outer edges */}
       <div className={`absolute top-0 ${side === 'left' ? 'left-0' : 'right-0'} w-12 h-full opacity-0 hover:opacity-10 bg-black/5 cursor-pointer transition-opacity`} />
     </div>
   );
