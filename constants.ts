@@ -8,7 +8,11 @@ export const COUPLE_DATA: CoupleData = {
   nationality: "IN LOVE",
   weddingDate: "18 DEC 2025",
   location: "UDAIPUR, RAJASTHAN",
+<<<<<<< HEAD
   photoUrl: "https://picsum.photos/seed/wedding1/400/500"
+=======
+  photoUrl: "./images/profileImage.png"
+>>>>>>> 19cef8f (additinal changes)
 };
 
 export const WEDDING_ITINERARY: ItineraryEvent[] = [

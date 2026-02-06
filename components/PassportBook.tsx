@@ -8,27 +8,50 @@ import ItineraryPage from './content/ItineraryPage';
 import BoardingPass from './content/BoardingPass';
 import { WEDDING_ITINERARY } from '../constants';
 
+<<<<<<< HEAD
 const PassportBook: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(0);
+=======
+
+interface PassportBookProps {
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+const PassportBook: React.FC<PassportBookProps> = ({ currentPage, onPageChange }) => {
+>>>>>>> 19cef8f (additinal changes)
   const totalSheets = 4;
 
   const handleNext = () => {
     if (currentPage < totalSheets - 1) {
+<<<<<<< HEAD
       setCurrentPage(prev => prev + 1);
+=======
+      onPageChange(currentPage + 1);
+>>>>>>> 19cef8f (additinal changes)
     }
   };
 
   const handlePrev = () => {
     if (currentPage > 0) {
+<<<<<<< HEAD
       setCurrentPage(prev => prev - 1);
+=======
+      onPageChange(currentPage - 1);
+>>>>>>> 19cef8f (additinal changes)
     }
   };
 
   const bookXOffset = currentPage > 0 ? 200 : 0;
 
   const ClickablePage = ({ children, side }: { children?: React.ReactNode, side: 'left' | 'right' }) => (
+<<<<<<< HEAD
     <div 
       className="w-full h-full relative" 
+=======
+    <div
+      className="w-full h-full relative"
+>>>>>>> 19cef8f (additinal changes)
       onClick={(e) => {
         const target = e.target as HTMLElement;
         const isInteractive = target.closest('button, input, label, a, [role="button"]');
@@ -44,20 +67,34 @@ const PassportBook: React.FC = () => {
 
   return (
     <div className="relative w-[400px] h-[550px] preserve-3d select-none">
+<<<<<<< HEAD
       <motion.div 
+=======
+      <motion.div
+>>>>>>> 19cef8f (additinal changes)
         className="relative w-full h-full preserve-3d"
         animate={{ x: bookXOffset }}
         transition={{ type: "spring", stiffness: 60, damping: 22 }}
       >
         {/* Sheet 0: Cover & Identity Intro */}
+<<<<<<< HEAD
         <BookPage 
           index={0} 
           currentPage={currentPage} 
+=======
+        <BookPage
+          index={0}
+          currentPage={currentPage}
+>>>>>>> 19cef8f (additinal changes)
           zIndex={totalSheets}
           isFlipped={currentPage > 0}
           frontContent={
             <div className="w-full h-full" onClick={handleNext}>
+<<<<<<< HEAD
               <PassportCover onClick={() => {}} />
+=======
+              <PassportCover onClick={() => { }} />
+>>>>>>> 19cef8f (additinal changes)
             </div>
           }
           backContent={
@@ -68,9 +105,15 @@ const PassportBook: React.FC = () => {
         />
 
         {/* Sheet 1: Identity Details & Itinerary 1 */}
+<<<<<<< HEAD
         <BookPage 
           index={1} 
           currentPage={currentPage} 
+=======
+        <BookPage
+          index={1}
+          currentPage={currentPage}
+>>>>>>> 19cef8f (additinal changes)
           zIndex={totalSheets - 1}
           isFlipped={currentPage > 1}
           frontContent={
@@ -86,9 +129,15 @@ const PassportBook: React.FC = () => {
         />
 
         {/* Sheet 2: Itinerary 2 & Itinerary 3 */}
+<<<<<<< HEAD
         <BookPage 
           index={2} 
           currentPage={currentPage} 
+=======
+        <BookPage
+          index={2}
+          currentPage={currentPage}
+>>>>>>> 19cef8f (additinal changes)
           zIndex={totalSheets - 2}
           isFlipped={currentPage > 2}
           frontContent={
@@ -104,9 +153,15 @@ const PassportBook: React.FC = () => {
         />
 
         {/* Sheet 3: Boarding Pass & Back Cover */}
+<<<<<<< HEAD
         <BookPage 
           index={3} 
           currentPage={currentPage} 
+=======
+        <BookPage
+          index={3}
+          currentPage={currentPage}
+>>>>>>> 19cef8f (additinal changes)
           zIndex={totalSheets - 3}
           isFlipped={currentPage > 3}
           frontContent={
@@ -122,7 +177,11 @@ const PassportBook: React.FC = () => {
                     <span className="text-amber-500/50 font-['Cinzel'] text-2xl">RP</span>
                   </div>
                   <p className="text-amber-500/40 font-['Cinzel'] text-[10px] tracking-widest uppercase leading-tight">
+<<<<<<< HEAD
                     Union Passport<br/>Authority
+=======
+                    Union Passport<br />Authority
+>>>>>>> 19cef8f (additinal changes)
                   </p>
                 </div>
               </div>
